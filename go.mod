@@ -213,4 +213,8 @@ require (
 
 replace sigs.k8s.io/cluster-api => sigs.k8s.io/cluster-api v1.2.1
 
-replace golang.org/x/net => github.com/openshift-sustaining/net v0.35.0-sec.3
+replace golang.org/x/net => github.com/openshift-sustaining/net v0.35.0-sec.4
+
+// x/crypto v0.24.0 and later call crypto/ecdh, subtle.XORBytes, and bytes.Clone,
+// which are not in Go 1.18. release-4.12 builds with Go 1.18, so stay on v0.23.0.
+replace golang.org/x/crypto => golang.org/x/crypto v0.23.0
